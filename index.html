@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UIL Social Studies Study Hub | 2025-2026</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F4DA;</text></svg>">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="header-brand">
+      <div>
+        <div class="logo">UIL Social Studies</div>
+        <div class="subtitle">2025-2026 Study Hub</div>
+      </div>
+    </div>
+    <div class="header-stats">
+      <div class="stat-badge">
+        <span class="stat-icon">&#x1F3AF;</span>
+        <span>Mastered:</span>
+        <span class="stat-value" id="stat-mastered">0%</span>
+      </div>
+      <div class="stat-badge">
+        <span class="stat-icon">&#x1F525;</span>
+        <span>Streak:</span>
+        <span class="stat-value" id="stat-streak">0</span>
+      </div>
+      <div class="stat-badge">
+        <span class="stat-icon">&#x2753;</span>
+        <span>Qs:</span>
+        <span class="stat-value" id="stat-questions">0</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="nav">
+    <button class="nav-btn active" data-section="dashboard">
+      <span class="nav-icon">&#x1F3E0;</span> Dashboard
+    </button>
+    <button class="nav-btn" data-section="flashcards">
+      <span class="nav-icon">&#x1F4C7;</span> Flashcards
+    </button>
+    <button class="nav-btn" data-section="quiz">
+      <span class="nav-icon">&#x270F;&#xFE0F;</span> Practice Quiz
+    </button>
+    <button class="nav-btn" data-section="timeline">
+      <span class="nav-icon">&#x23F3;</span> Timeline
+    </button>
+    <button class="nav-btn" data-section="confrontations">
+      <span class="nav-icon">&#x2694;&#xFE0F;</span> Confrontations
+    </button>
+    <button class="nav-btn" data-section="book-study">
+      <span class="nav-icon">&#x1F4D6;</span> Book Study
+    </button>
+    <button class="nav-btn" data-section="essay">
+      <span class="nav-icon">&#x1F4DD;</span> Essay Lab
+    </button>
+    <button class="nav-btn" data-section="reference">
+      <span class="nav-icon">&#x1F50D;</span> Reference
+    </button>
+  </nav>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main">
+
+    <!-- ===== DASHBOARD ===== -->
+    <div id="dashboard" class="section active">
+      <div class="dashboard-hero">
+        <div class="hero-title">The Global Cold War and Its Fallout</div>
+        <div class="hero-topic">From Yalta to Malta</div>
+        <div class="hero-book">Primary Book: <em>Nuclear Folly: A History of the Cuban Missile Crisis</em> by Serhii Plokhy</div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="dash-card" data-target="flashcards">
+          <div class="dash-card-icon">&#x1F4C7;</div>
+          <div class="dash-card-title">Flashcards</div>
+          <div class="dash-card-desc">Study key individuals, terms, and events with flip cards</div>
+          <div class="dash-card-count">85+ individuals &bull; 150+ terms</div>
+        </div>
+        <div class="dash-card" data-target="quiz">
+          <div class="dash-card-icon">&#x270F;&#xFE0F;</div>
+          <div class="dash-card-title">Practice Quiz</div>
+          <div class="dash-card-desc">Multiple choice questions in UIL format (Part I, II, III)</div>
+          <div class="dash-card-count">75+ practice questions</div>
+        </div>
+        <div class="dash-card" data-target="timeline">
+          <div class="dash-card-icon">&#x23F3;</div>
+          <div class="dash-card-title">Timeline</div>
+          <div class="dash-card-desc">Browse Cold War events chronologically or test ordering skills</div>
+          <div class="dash-card-count">65+ key events</div>
+        </div>
+        <div class="dash-card" data-target="confrontations">
+          <div class="dash-card-icon">&#x2694;&#xFE0F;</div>
+          <div class="dash-card-title">Confrontations</div>
+          <div class="dash-card-desc">Deep dive into 9 major Cold War confrontations</div>
+          <div class="dash-card-count">Berlin &bull; Cuba &bull; Korea &bull; Vietnam &bull; more</div>
+        </div>
+        <div class="dash-card" data-target="book-study">
+          <div class="dash-card-icon">&#x1F4D6;</div>
+          <div class="dash-card-title">Book Study</div>
+          <div class="dash-card-desc">Chapter-by-chapter guide for Nuclear Folly</div>
+          <div class="dash-card-count">Part II preparation</div>
+        </div>
+        <div class="dash-card" data-target="essay">
+          <div class="dash-card-icon">&#x1F4DD;</div>
+          <div class="dash-card-title">Essay Lab</div>
+          <div class="dash-card-desc">Practice essay prompts with key points and timed writing</div>
+          <div class="dash-card-count">5 practice prompts</div>
+        </div>
+      </div>
+
+      <div class="progress-section">
+        <h3>&#x1F4CA; Your Progress</h3>
+        <div class="progress-grid">
+          <div class="progress-item">
+            <label>Flashcards Mastered</label>
+            <div id="flash-progress" class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+            <div class="progress-value">0%</div>
+          </div>
+          <div class="progress-item">
+            <label>Quiz Accuracy</label>
+            <div id="quiz-progress" class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+            <div class="progress-value">0%</div>
+          </div>
+          <div class="progress-item">
+            <label>Overall Readiness</label>
+            <div id="overall-progress" class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+            <div class="progress-value">0%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== FLASHCARDS ===== -->
+    <div id="flashcards" class="section">
+      <div class="section-header">
+        <h2>Flashcards</h2>
+        <p>Click the card to flip. Use arrow keys or buttons to navigate. Mark what you know!</p>
+      </div>
+
+      <div class="flash-controls">
+        <button class="filter-btn active" data-mode="all">All Cards</button>
+        <button class="filter-btn" data-mode="individuals">Key Individuals</button>
+        <button class="filter-btn" data-mode="terms">Key Terms</button>
+        <button class="flash-shuffle-btn" id="flash-shuffle">&#x1F500; Shuffle</button>
+      </div>
+
+      <div class="flashcard-container">
+        <div class="flashcard-wrapper">
+          <div class="flashcard" id="flashcard">
+            <div class="flashcard-front">
+              <div class="flashcard-label" id="flash-type">Key Individual</div>
+              <div class="flashcard-term" id="flash-name">Loading...</div>
+              <div class="flashcard-hint">Click to reveal answer</div>
+            </div>
+            <div class="flashcard-back">
+              <div class="flashcard-label" id="flash-category">Category</div>
+              <div class="flashcard-desc" id="flash-desc">Description</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flash-nav">
+          <button class="flash-nav-btn" id="flash-prev">&#x2190;</button>
+          <span class="flash-counter" id="flash-count">1 / 1</span>
+          <button class="flash-nav-btn" id="flash-next">&#x2192;</button>
+        </div>
+
+        <div class="flash-mark-btns">
+          <button class="mark-btn know" id="flash-know">&#x2713; Know It</button>
+          <button class="mark-btn dunno" id="flash-dunno">&#x2717; Still Learning</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PRACTICE QUIZ ===== -->
+    <div id="quiz" class="section">
+      <div id="quiz-setup" class="quiz-setup">
+        <h2>Practice Quiz</h2>
+
+        <div class="quiz-option-group">
+          <label>Question Type</label>
+          <div class="quiz-options" id="quiz-parts">
+            <button class="quiz-opt-btn selected" data-value="mixed">Mixed</button>
+            <button class="quiz-opt-btn" data-value="partI">Part I</button>
+            <button class="quiz-opt-btn" data-value="partII">Part II (Book)</button>
+            <button class="quiz-opt-btn" data-value="partIII">Part III</button>
+          </div>
+        </div>
+
+        <div class="quiz-option-group">
+          <label>Number of Questions</label>
+          <div class="quiz-options" id="quiz-count">
+            <button class="quiz-opt-btn" data-value="10">10</button>
+            <button class="quiz-opt-btn selected" data-value="20">20</button>
+            <button class="quiz-opt-btn" data-value="30">30</button>
+            <button class="quiz-opt-btn" data-value="45">All</button>
+          </div>
+        </div>
+
+        <div class="quiz-option-group">
+          <label>Timed?</label>
+          <div class="quiz-options" id="quiz-timer-opts">
+            <button class="quiz-opt-btn selected" data-value="no">Untimed</button>
+            <button class="quiz-opt-btn" data-value="yes">Timed</button>
+          </div>
+        </div>
+
+        <button class="start-quiz-btn" id="start-quiz">Start Quiz</button>
+      </div>
+
+      <div id="quiz-active" class="quiz-active hidden">
+        <div class="quiz-header">
+          <span class="quiz-progress-text" id="quiz-progress-text">Question 1 of 20</span>
+          <span class="quiz-timer" id="quiz-timer">0:00</span>
+        </div>
+        <div class="quiz-progress-bar">
+          <div class="quiz-progress-fill" id="quiz-progress-fill" style="width:0%"></div>
+        </div>
+        <div class="quiz-question-card">
+          <div class="quiz-part-label" id="quiz-part-label">Part I</div>
+          <div class="quiz-q-text" id="quiz-q-text">Question text</div>
+          <div class="quiz-answers" id="quiz-answers"></div>
+          <div class="quiz-feedback" id="quiz-feedback"></div>
+        </div>
+        <button class="quiz-next-btn hidden" id="quiz-next">Next Question</button>
+      </div>
+
+      <div id="quiz-results" class="quiz-results hidden">
+        <div class="results-card">
+          <div class="results-score" id="results-score">0%</div>
+          <div class="results-label">Quiz Complete</div>
+          <div class="results-stats">
+            <div class="result-stat">
+              <div class="result-stat-value" id="results-correct" style="color:var(--success-light)">0</div>
+              <div class="result-stat-label">Correct</div>
+            </div>
+            <div class="result-stat">
+              <div class="result-stat-value" id="results-incorrect" style="color:var(--danger-light)">0</div>
+              <div class="result-stat-label">Incorrect</div>
+            </div>
+            <div class="result-stat">
+              <div class="result-stat-value" id="results-points" style="color:var(--accent)">0</div>
+              <div class="result-stat-label">Points</div>
+            </div>
+          </div>
+          <div class="result-stat mt-2">
+            <div class="result-stat-value" id="results-time" style="color:var(--text-muted)">0:00</div>
+            <div class="result-stat-label">Time</div>
+          </div>
+        </div>
+        <div class="results-actions">
+          <button class="results-btn primary" id="quiz-retry">Try Again</button>
+          <button class="results-btn secondary" id="quiz-review">Review Answers</button>
+        </div>
+        <div id="quiz-review-list" class="hidden mt-2"></div>
+      </div>
+    </div>
+
+    <!-- ===== TIMELINE ===== -->
+    <div id="timeline" class="section">
+      <div class="section-header">
+        <h2>Cold War Timeline</h2>
+        <p>Browse events by decade or test your chronological knowledge with the ordering drill</p>
+      </div>
+
+      <div class="timeline-controls">
+        <button class="timeline-decade-btn active" data-decade="all">All</button>
+        <button class="timeline-decade-btn" data-decade="1940">1940s</button>
+        <button class="timeline-decade-btn" data-decade="1950">1950s</button>
+        <button class="timeline-decade-btn" data-decade="1960">1960s</button>
+        <button class="timeline-decade-btn" data-decade="1970">1970s</button>
+        <button class="timeline-decade-btn" data-decade="1980">1980s</button>
+        <button class="timeline-decade-btn" data-decade="1990">1990s</button>
+        <button class="timeline-decade-btn" data-decade="drill" style="background:var(--primary);color:var(--accent);border-color:var(--accent);">&#x1F3AE; Ordering Drill</button>
+      </div>
+
+      <div id="timeline-browse" class="timeline-container">
+        <div class="timeline-list"></div>
+      </div>
+
+      <div id="timeline-drill" class="timeline-drill hidden">
+        <div class="drill-instruction">Drag the events into chronological order (earliest first), then check your answer!</div>
+        <div class="sortable-list"></div>
+        <div style="display:flex;gap:0.5rem;justify-content:center;margin-bottom:1rem;">
+          <button class="start-quiz-btn check-order-btn" style="max-width:200px;">Check Order</button>
+          <button class="quiz-next-btn new-drill-btn">New Drill</button>
+        </div>
+        <div id="drill-result" class="text-center" style="font-size:1.1rem;font-weight:700;"></div>
+      </div>
+    </div>
+
+    <!-- ===== CONFRONTATIONS ===== -->
+    <div id="confrontations" class="section">
+      <div class="section-header">
+        <h2>Cold War Confrontations</h2>
+        <p>Study guides for the 9 major confrontations on the UIL reading list</p>
+      </div>
+
+      <div id="confrontation-grid" class="confrontation-grid"></div>
+      <div id="confrontation-detail" class="confrontation-detail hidden"></div>
+    </div>
+
+    <!-- ===== BOOK STUDY ===== -->
+    <div id="book-study" class="section">
+      <div id="book-study-list" class="book-study-list"></div>
+      <div id="book-study-detail" class="book-detail hidden"></div>
+    </div>
+
+    <!-- ===== ESSAY LAB ===== -->
+    <div id="essay" class="section">
+      <div class="section-header">
+        <h2>Essay Lab</h2>
+        <p>Practice writing focused, concise essays under timed conditions (7 minutes, like the real test)</p>
+      </div>
+
+      <div id="essay-list" class="essay-list"></div>
+      <div id="essay-detail" class="essay-detail hidden"></div>
+    </div>
+
+    <!-- ===== REFERENCE ===== -->
+    <div id="reference" class="section">
+      <div class="section-header">
+        <h2>Reference Guide</h2>
+        <p>Search and browse all key individuals and terms from the UIL reading list</p>
+      </div>
+
+      <div class="ref-search">
+        <input type="text" id="ref-search-input" placeholder="Search individuals, terms, events...">
+      </div>
+
+      <div class="flash-controls">
+        <button class="filter-btn active" data-mode="individuals">Key Individuals</button>
+        <button class="filter-btn" data-mode="terms">Key Terms &amp; Events</button>
+      </div>
+
+      <div id="ref-grid" class="ref-grid"></div>
+    </div>
+
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
