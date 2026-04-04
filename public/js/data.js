@@ -687,5 +687,110 @@ const DATA = {
         "Colonel Dmitrii Yazov's role protecting installations"
       ]
     }
+  ],
+
+  // ===== WATCH & LISTEN RESOURCES =====
+  media: [
+    {
+      category: "General Cold War Overview",
+      description: "Comprehensive overviews covering the full arc of the Cold War from Yalta to Malta",
+      resources: [
+        {
+          title: "Cold War - Part 1",
+          source: "OverSimplified",
+          type: "video",
+          url: "https://youtube.com/watch?v=I79TpDe3t2g",
+          embedUrl: "https://www.youtube.com/embed/I79TpDe3t2g",
+          duration: "~30 min",
+          description: "Animated overview of Cold War origins through the Berlin Crisis. Covers Yalta, Potsdam, containment, Marshall Plan, NATO, and the Berlin Blockade."
+        },
+        {
+          title: "Cold War - Part 2",
+          source: "OverSimplified",
+          type: "video",
+          url: "https://youtube.com/watch?v=OIYy32RuHao",
+          embedUrl: "https://www.youtube.com/embed/OIYy32RuHao",
+          duration: "~30 min",
+          description: "Continues from the Korean War through detente, Afghanistan, and the fall of the Berlin Wall. Covers Cuban Missile Crisis, Vietnam, and Gorbachev."
+        },
+        {
+          title: "The Cold War: Crash Course US History #37",
+          source: "CrashCourse",
+          type: "video",
+          url: "https://youtube.com/watch?v=9C72ISMF_D0",
+          embedUrl: "https://www.youtube.com/embed/9C72ISMF_D0",
+          duration: "~14 min",
+          description: "Fast-paced overview of the Cold War from the U.S. perspective. Covers Truman Doctrine, McCarthyism, Korean War, and the arms race."
+        },
+        {
+          title: "USA vs USSR Fight! Crash Course World History #39",
+          source: "CrashCourse",
+          type: "video",
+          url: "https://youtube.com/watch?v=y9HjvHZfCUI",
+          embedUrl: "https://www.youtube.com/embed/y9HjvHZfCUI",
+          duration: "~13 min",
+          description: "Global perspective on Cold War confrontation. Examines superpower rivalry, proxy wars, and ideological conflict as a worldwide phenomenon."
+        }
+      ]
+    },
+    {
+      category: "Cold War in Asia",
+      description: "Korea, Vietnam, and proxy conflicts across East and Southeast Asia",
+      resources: [
+        {
+          title: "The Cold War in Asia: Crash Course US History #38",
+          source: "CrashCourse",
+          type: "video",
+          url: "https://youtube.com/watch?v=Y2IcmLkuhG0",
+          embedUrl: "https://www.youtube.com/embed/Y2IcmLkuhG0",
+          duration: "~13 min",
+          description: "Covers the Korean War, U.S. involvement in Vietnam, domino theory, and Cold War dynamics in Asia from the Chinese Revolution through the fall of Saigon."
+        }
+      ]
+    },
+    {
+      category: "Cuban Missile Crisis & Nuclear Folly",
+      description: "Deep dives into the Cuban Missile Crisis — connects directly to Part II book study",
+      resources: [
+        {
+          title: "Cuban Missile Crisis - Retro Report",
+          source: "PBS LearningMedia",
+          type: "external",
+          url: "https://www.pbslearningmedia.org/resource/retro-report-cuban-missile-crisis/retro-report-cuban-missile-crisis/",
+          duration: "~13 min",
+          description: "PBS documentary revisiting the Cuban Missile Crisis with archival footage and expert analysis. Excellent companion to Nuclear Folly chapters."
+        },
+        {
+          title: "Nuclear Folly — Author Lecture by Serhii Plokhy",
+          source: "C-SPAN / National Archives",
+          type: "external",
+          url: "https://www.c-span.org/video/?511078-1/nuclear-folly",
+          duration: "~50 min",
+          description: "Serhii Plokhy discusses his book Nuclear Folly at a National Archives event. Hear the author explain key arguments and newly declassified sources used in the book."
+        }
+      ]
+    },
+    {
+      category: "Podcasts",
+      description: "Long-form audio for commutes, study sessions, and deeper exploration",
+      resources: [
+        {
+          title: "Cold War Conversations",
+          source: "Cold War Conversations",
+          type: "external",
+          url: "https://www.coldwarconversations.com/",
+          duration: "30-60 min episodes",
+          description: "NYT-recommended podcast with firsthand accounts from people who lived through the Cold War. Free episodes covering Berlin Wall, Cuban Missile Crisis, espionage, and more."
+        },
+        {
+          title: "Explaining History Podcast",
+          source: "Explaining History",
+          type: "external",
+          url: "https://www.explaininghistory.com/podcast",
+          duration: "~25 min episodes",
+          description: "Concise, focused history podcast with excellent Cold War episodes. Great for targeted study sessions on specific events and leaders."
+        }
+      ]
+    }
   ]
 };

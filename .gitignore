@@ -1,4 +1,16 @@
 node_modules/
 UIL SS Test/
-server.js
 .claude/
+.vercel/
+.env
+.env.local
+
+# Temp working files from PDF extraction
+parse-pdf.py
+*-raw.txt
+pdf-extracted.json
+pdf-confrontations.json
+meet-questions.json
+converted-meet-questions.json
+predicted-questions.json
+public/js/book-text.json

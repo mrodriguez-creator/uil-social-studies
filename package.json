@@ -1,0 +1,11 @@
+{
+  "name": "uil-social-studies",
+  "version": "1.0.0",
+  "description": "UIL Social Studies 2025-2026 Study Hub with AI Essay Grading",
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0"
+  }
+}

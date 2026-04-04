@@ -62,6 +62,18 @@
     <button class="nav-btn" data-section="reference">
       <span class="nav-icon">&#x1F50D;</span> Reference
     </button>
+    <button class="nav-btn" data-section="media">
+      <span class="nav-icon">&#x1F3AC;</span> Watch & Listen
+    </button>
+    <button class="nav-btn" data-section="book-reader">
+      <span class="nav-icon">&#x1F3A7;</span> Book Reader
+    </button>
+    <button class="nav-btn" data-section="study-guide">
+      <span class="nav-icon">&#x1F4D5;</span> Study Guide
+    </button>
+    <button class="nav-btn" data-section="exam-prep">
+      <span class="nav-icon">&#x1F3C6;</span> Exam Prep
+    </button>
   </nav>
 
   <!-- ===== MAIN CONTENT ===== -->
@@ -111,6 +123,30 @@
           <div class="dash-card-title">Essay Lab</div>
           <div class="dash-card-desc">Practice essay prompts with key points and timed writing</div>
           <div class="dash-card-count">5 practice prompts</div>
+        </div>
+        <div class="dash-card" data-target="media">
+          <div class="dash-card-icon">&#x1F3AC;</div>
+          <div class="dash-card-title">Watch & Listen</div>
+          <div class="dash-card-desc">Curated videos and podcasts to reinforce Cold War topics</div>
+          <div class="dash-card-count">9 resources &bull; videos &bull; podcasts</div>
+        </div>
+        <div class="dash-card" data-target="book-reader">
+          <div class="dash-card-icon">&#x1F3A7;</div>
+          <div class="dash-card-title">Book Reader</div>
+          <div class="dash-card-desc">Read or listen to Nuclear Folly with a natural-sounding audio narrator</div>
+          <div class="dash-card-count">27 chapters &bull; ~120k words &bull; PDF download</div>
+        </div>
+        <div class="dash-card" data-target="study-guide">
+          <div class="dash-card-icon">&#x1F4D5;</div>
+          <div class="dash-card-title">Study Guide</div>
+          <div class="dash-card-desc">Official UIL study guide content &mdash; timeline, people, terms, supplemental docs</div>
+          <div class="dash-card-count">132 pages &bull; 193 events &bull; 85 people &bull; 147 terms</div>
+        </div>
+        <div class="dash-card" data-target="exam-prep">
+          <div class="dash-card-icon">&#x1F3C6;</div>
+          <div class="dash-card-title">Exam Prep</div>
+          <div class="dash-card-desc">Real meet questions + AI-predicted Regional/State questions</div>
+          <div class="dash-card-count">135 real Qs &bull; 60 predicted &bull; PDF downloads</div>
         </div>
       </div>
 
@@ -190,6 +226,11 @@
             <button class="quiz-opt-btn" data-value="partI">Part I</button>
             <button class="quiz-opt-btn" data-value="partII">Part II (Book)</button>
             <button class="quiz-opt-btn" data-value="partIII">Part III</button>
+          </div>
+          <div class="quiz-parts-key">
+            <div class="parts-key-item"><span class="parts-key-badge p1">1 pt</span> <strong>Part I</strong> &mdash; General Cold War knowledge (Yalta to Malta)</div>
+            <div class="parts-key-item"><span class="parts-key-badge p2">2 pts</span> <strong>Part II</strong> &mdash; <em>Nuclear Folly</em> by Serhii Plokhy (primary book)</div>
+            <div class="parts-key-item"><span class="parts-key-badge p3">3 pts</span> <strong>Part III</strong> &mdash; Advanced analysis &amp; connections across topics</div>
           </div>
         </div>
 
@@ -285,13 +326,28 @@
       </div>
 
       <div id="timeline-drill" class="timeline-drill hidden">
-        <div class="drill-instruction">Drag the events into chronological order (earliest first), then check your answer!</div>
-        <div class="sortable-list"></div>
-        <div style="display:flex;gap:0.5rem;justify-content:center;margin-bottom:1rem;">
-          <button class="start-quiz-btn check-order-btn" style="max-width:200px;">Check Order</button>
-          <button class="quiz-next-btn new-drill-btn">New Drill</button>
+        <div id="drill-decade-picker" class="drill-decade-picker">
+          <div class="drill-instruction">Select decade(s) to drill, then start!</div>
+          <div class="drill-decade-options">
+            <label class="drill-decade-check"><input type="checkbox" value="all" checked> All Decades</label>
+            <label class="drill-decade-check"><input type="checkbox" value="1940"> 1940s</label>
+            <label class="drill-decade-check"><input type="checkbox" value="1950"> 1950s</label>
+            <label class="drill-decade-check"><input type="checkbox" value="1960"> 1960s</label>
+            <label class="drill-decade-check"><input type="checkbox" value="1970"> 1970s</label>
+            <label class="drill-decade-check"><input type="checkbox" value="1980"> 1980s</label>
+            <label class="drill-decade-check"><input type="checkbox" value="1990"> 1990s</label>
+          </div>
+          <button class="start-quiz-btn start-drill-btn" style="max-width:200px;margin:1rem auto;">Start Drill</button>
         </div>
-        <div id="drill-result" class="text-center" style="font-size:1.1rem;font-weight:700;"></div>
+        <div id="drill-active" class="hidden">
+          <div class="drill-instruction">Drag the events into chronological order (earliest first), then check your answer!</div>
+          <div class="sortable-list"></div>
+          <div style="display:flex;gap:0.5rem;justify-content:center;margin-bottom:1rem;">
+            <button class="start-quiz-btn check-order-btn" style="max-width:200px;">Check Order</button>
+            <button class="quiz-next-btn new-drill-btn">New Drill</button>
+          </div>
+          <div id="drill-result" class="text-center" style="font-size:1.1rem;font-weight:700;"></div>
+        </div>
       </div>
     </div>
 
@@ -342,9 +398,78 @@
       <div id="ref-grid" class="ref-grid"></div>
     </div>
 
+    <!-- ===== BOOK READER ===== -->
+    <div id="book-reader" class="section">
+      <div class="section-header">
+        <h2>Nuclear Folly &mdash; Audio Reader</h2>
+        <p>Read or listen to <em>Nuclear Folly: A History of the Cuban Missile Crisis</em> by Serhii Plokhy. Select a chapter and press play &mdash; uses your browser's best natural voice.</p>
+      </div>
+      <div id="book-reader-content"></div>
+    </div>
+
+    <!-- ===== STUDY GUIDE ===== -->
+    <div id="study-guide" class="section">
+      <div class="section-header">
+        <h2>Official Study Guide</h2>
+        <p>Complete content from the UIL Social Studies Study Guide 2025-2026 (132 pages)</p>
+      </div>
+
+      <div class="guide-tabs">
+        <button class="guide-tab-btn active" data-tab="overview">Overview</button>
+        <button class="guide-tab-btn" data-tab="timeline">Timeline</button>
+        <button class="guide-tab-btn" data-tab="people">People</button>
+        <button class="guide-tab-btn" data-tab="terms">Terms</button>
+        <button class="guide-tab-btn" data-tab="supplemental">Supplemental</button>
+        <button class="guide-tab-btn" data-tab="confrontations">Confrontations</button>
+        <button class="guide-tab-btn" data-tab="downloads">Downloads</button>
+      </div>
+
+      <div id="study-guide-content">
+        <div id="guide-tab-content"></div>
+      </div>
+    </div>
+
+    <!-- ===== EXAM PREP ===== -->
+    <div id="exam-prep" class="section">
+      <div class="section-header">
+        <h2>Exam Prep</h2>
+        <p>Practice with real meet questions and AI-predicted Regional/State questions</p>
+      </div>
+      <div id="exam-prep-content"></div>
+    </div>
+
+    <!-- ===== WATCH & LISTEN ===== -->
+    <div id="media" class="section">
+      <div class="section-header">
+        <h2>Watch & Listen</h2>
+        <p>Curated videos and podcasts to supplement your study &mdash; learn without all the reading!</p>
+      </div>
+
+      <div class="media-filters">
+        <button class="media-filter-btn active" data-filter="all">All Resources</button>
+        <button class="media-filter-btn" data-filter="videos">Videos Only</button>
+        <button class="media-filter-btn" data-filter="external">Podcasts & External</button>
+      </div>
+
+      <div id="media-content"></div>
+    </div>
+
   </main>
 
   <script src="js/data.js"></script>
+  <script src="js/study-guide-data.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/flashcards.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/timeline.js"></script>
+  <script src="js/confrontations.js"></script>
+  <script src="js/essay.js"></script>
+  <script src="js/book-study.js"></script>
+  <script src="js/reference.js"></script>
+  <script src="js/media.js"></script>
+  <script src="js/book-chapters.js"></script>
+  <script src="js/book-reader.js"></script>
+  <script src="js/study-guide.js"></script>
+  <script src="js/exam-prep.js"></script>
 </body>
 </html>
