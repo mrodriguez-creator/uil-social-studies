@@ -225,25 +225,15 @@ Object.assign(App, {
     }
 
     const ratePercent = Math.round((this.readerState.rate - 1) * 100);
+    let url;
 
-    const response = await fetch('/api/tts', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        text: text,
-        voice: this.readerState.voice,
-        rate: ratePercent,
-        pitch: 0
-      })
-    });
-
-    if (!response.ok) {
-      const err = await response.json().catch(() => ({ error: 'TTS failed' }));
-      throw new Error(err.detail || err.error || 'TTS request failed');
+    // Try server-side API first, fall back to client-side WebSocket
+    try {
+      url = await this.fetchTTSFromServer(text, ratePercent);
+    } catch (serverErr) {
+      console.warn('Server TTS failed, trying client-side:', serverErr.message);
+      url = await EdgeTTS.synthesize(text, this.readerState.voice, ratePercent, 0);
     }
-
-    const blob = await response.blob();
-    const url = URL.createObjectURL(blob);
 
     // Cache it (limit cache size)
     const keys = Object.keys(this.readerState.audioCache);
@@ -255,6 +245,25 @@ Object.assign(App, {
     this.readerState.audioCache[cacheKey] = url;
 
     return url;
+  },
+
+  async fetchTTSFromServer(text, rate) {
+    const response = await fetch('/api/tts', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        text: text,
+        voice: this.readerState.voice,
+        rate: rate,
+        pitch: 0
+      })
+    });
+    if (!response.ok) {
+      const err = await response.json().catch(() => ({ error: 'TTS failed' }));
+      throw new Error(err.detail || err.error || 'Server TTS failed');
+    }
+    const blob = await response.blob();
+    return URL.createObjectURL(blob);
   },
 
   showLoading(show) {
