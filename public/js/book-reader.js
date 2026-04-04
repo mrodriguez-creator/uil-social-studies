@@ -13,7 +13,8 @@ Object.assign(App, {
     audioCache: {},
     preloadQueue: null,
     loading: false,
-    generation: 0
+    generation: 0,
+    wakeLock: null
   },
 
   VOICE_OPTIONS: [
@@ -34,6 +35,8 @@ Object.assign(App, {
   initBookReader() {
     this.readerInit = true;
     this.renderBookReader();
+    // Auto-resume audio when user returns to the page after screen-off
+    document.addEventListener('visibilitychange', () => this.handleVisibilityChange());
   },
 
   renderBookReader() {
@@ -298,9 +301,46 @@ Object.assign(App, {
     if (el) el.classList.toggle('hidden', !show);
   },
 
+  // Request a screen wake lock to prevent phone from sleeping during playback
+  async requestWakeLock() {
+    try {
+      if ('wakeLock' in navigator) {
+        this.readerState.wakeLock = await navigator.wakeLock.request('screen');
+        this.readerState.wakeLock.addEventListener('release', () => {
+          this.readerState.wakeLock = null;
+        });
+      }
+    } catch (e) {
+      // Wake lock can fail (e.g. low battery) — not critical
+      console.warn('Wake lock failed:', e.message);
+    }
+  },
+
+  releaseWakeLock() {
+    if (this.readerState.wakeLock) {
+      this.readerState.wakeLock.release().catch(() => {});
+      this.readerState.wakeLock = null;
+    }
+  },
+
+  // Re-acquire wake lock and resume audio when user returns to the tab/screen
+  handleVisibilityChange() {
+    if (document.visibilityState === 'visible' && this.readerState.playing) {
+      // Re-acquire wake lock (released when page went hidden)
+      this.requestWakeLock();
+      // Resume audio if it was paused by the OS
+      if (this.readerState.audio && this.readerState.audio.paused && !this.readerState.audio.ended) {
+        this.readerState.audio.play().catch(() => {});
+      }
+    }
+  },
+
   async playReader() {
     const ch = BOOK_CHAPTERS[this.readerState.chapter];
     if (!ch || this.readerState.chunk >= ch.chunks.length) return;
+
+    // Keep screen awake during playback
+    this.requestWakeLock();
 
     // If we have a paused audio, resume it
     if (this.readerState.audio && this.readerState.audio.paused && !this.readerState.audio.ended) {
@@ -417,6 +457,7 @@ Object.assign(App, {
     }
     this.readerState.playing = false;
     this.updatePlayButton();
+    this.releaseWakeLock();
   },
 
   stopReader() {
@@ -429,6 +470,7 @@ Object.assign(App, {
     this.readerState.loading = false;
     this.showLoading(false);
     this.updatePlayButton();
+    this.releaseWakeLock();
   },
 
   prevChunk() {
