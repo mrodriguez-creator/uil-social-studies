@@ -217,7 +217,25 @@ Object.assign(App, {
     if (text) text.textContent = `${this.readerState.chunk + 1} / ${ch.chunks.length} passages`;
   },
 
+  // Fix all-caps words so TTS reads them naturally instead of spelling them out
+  normalizeTTSText(text) {
+    // Known acronyms that should stay uppercase
+    const acronyms = new Set([
+      'CIA','FBI','KGB','NATO','USA','USSR','SAC','SAM','JFK','ABC','CNN',
+      'DEFCON','IRBM','MRBM','MIG','FKR','SOSUS','TASS','GDR','FRG','OAS',
+      'CPSU','MBA','MIRV','AWOL','TNT','PGM','RDP','VFP','III','VII','INC','LTD'
+    ]);
+    return text.replace(/\b[A-Z]{2,}\b/g, (word) => {
+      if (acronyms.has(word)) return word;
+      // Convert to title case: "PREFACE" -> "Preface", "THE" -> "The"
+      return word.charAt(0) + word.slice(1).toLowerCase();
+    });
+  },
+
   async fetchTTSAudio(text) {
+    // Normalize caps before TTS
+    text = this.normalizeTTSText(text);
+
     // Check cache first
     const cacheKey = `${this.readerState.voice}:${text.substring(0, 50)}:${text.length}`;
     if (this.readerState.audioCache[cacheKey]) {
