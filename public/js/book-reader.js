@@ -221,7 +221,7 @@ Object.assign(App, {
   normalizeTTSText(text) {
     // Known acronyms that should stay uppercase
     const acronyms = new Set([
-      'CIA','FBI','KGB','NATO','USA','USSR','SAC','SAM','JFK','ABC','CNN',
+      'US','CIA','FBI','KGB','NATO','USA','USSR','SAC','SAM','JFK','ABC','CNN',
       'DEFCON','IRBM','MRBM','MIG','FKR','SOSUS','TASS','GDR','FRG','OAS',
       'CPSU','MBA','MIRV','AWOL','TNT','PGM','RDP','VFP','III','VII','INC','LTD'
     ]);
