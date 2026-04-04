@@ -233,9 +233,17 @@ Object.assign(App, {
     });
   },
 
+  // Strip symbols that TTS reads aloud as "slash", "asterisk", etc.
+  cleanTTSSymbols(text) {
+    // Remove non-punctuation symbols (keep . , ; : ? ! ' " - — – … )
+    return text.replace(/[\/\*\#\@\^\~\|\\\[\]\{\}\<\>\=\+\_\`\$\%\&]/g, ' ')
+               .replace(/ {2,}/g, ' ');
+  },
+
   async fetchTTSAudio(text) {
-    // Normalize caps before TTS
+    // Normalize caps and strip symbols before TTS
     text = this.normalizeTTSText(text);
+    text = this.cleanTTSSymbols(text);
 
     // Check cache first
     const cacheKey = `${this.readerState.voice}:${text.substring(0, 50)}:${text.length}`;
