@@ -12,7 +12,8 @@ Object.assign(App, {
     audio: null,
     audioCache: {},
     preloadQueue: null,
-    loading: false
+    loading: false,
+    generation: 0
   },
 
   VOICE_OPTIONS: [
@@ -321,6 +322,9 @@ Object.assign(App, {
 
     if (!this.readerState.playing) return;
 
+    // Bump generation so any prior in-flight request won't play
+    const gen = ++this.readerState.generation;
+
     this.updateReaderText();
     this.updateReaderProgress();
 
@@ -335,16 +339,24 @@ Object.assign(App, {
 
       const audioUrl = await this.fetchTTSAudio(text);
 
-      if (!this.readerState.playing) return; // Stopped while loading
+      // If user skipped/stopped while we were fetching, discard this result
+      if (gen !== this.readerState.generation) return;
 
       this.showLoading(false);
       this.readerState.loading = false;
 
       const audio = new Audio(audioUrl);
       audio.playbackRate = this.readerState.rate;
+
+      // Stop any audio that snuck in
+      if (this.readerState.audio) {
+        this.readerState.audio.pause();
+        this.readerState.audio = null;
+      }
       this.readerState.audio = audio;
 
       audio.onended = () => {
+        if (gen !== this.readerState.generation) return;
         if (!this.readerState.playing) return;
         this.readerState.chunk++;
         this.speakCurrentChunk();
@@ -352,6 +364,7 @@ Object.assign(App, {
 
       audio.onerror = (e) => {
         console.warn('Audio playback error:', e);
+        if (gen !== this.readerState.generation) return;
         if (this.readerState.playing) {
           this.readerState.chunk++;
           this.speakCurrentChunk();
@@ -360,6 +373,7 @@ Object.assign(App, {
 
       audio.play();
     } catch (err) {
+      if (gen !== this.readerState.generation) return;
       console.error('TTS error:', err);
       this.showLoading(false);
       this.readerState.loading = false;
@@ -373,7 +387,7 @@ Object.assign(App, {
         display.prepend(errorDiv);
         setTimeout(() => {
           errorDiv.remove();
-          if (this.readerState.playing) this.speakCurrentChunk();
+          if (gen === this.readerState.generation && this.readerState.playing) this.speakCurrentChunk();
         }, 3000);
       }
     }
